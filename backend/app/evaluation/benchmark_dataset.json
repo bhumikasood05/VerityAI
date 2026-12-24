@@ -1,0 +1,271 @@
+[
+  {
+    "id": "eval_01",
+    "name": "Supported official pricing claim with verified quote",
+    "claim_text": "ExampleMail lists a Starter plan starting at $15/mo.",
+    "category": "PRICING",
+    "expected_verdict": "SUPPORTED",
+    "expected_source_type": "OFFICIAL",
+    "expected_sup_ind": 1,
+    "expected_con_ind": 0,
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://examplemail.test/pricing",
+        "domain": "examplemail.test",
+        "source_category": "OFFICIAL",
+        "freshness_status": "CURRENT",
+        "clean_text": "ExampleMail Starter plan starts at $15/mo for up to 1,000 subscribers."
+      }
+    ],
+    "candidate_evidence": [
+      {
+        "source_id": "s1",
+        "stance": "SUPPORTING",
+        "quote": "ExampleMail Starter plan starts at $15/mo for up to 1,000 subscribers."
+      }
+    ]
+  },
+  {
+    "id": "eval_02",
+    "name": "Superlative marketing claim backed only by official site must be INSUFFICIENT",
+    "claim_text": "ExampleMail is the fastest email marketing platform.",
+    "category": "FEATURES",
+    "expected_verdict": "INSUFFICIENT",
+    "expected_source_type": "OFFICIAL",
+    "expected_sup_ind": 1,
+    "expected_con_ind": 0,
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://examplemail.test/",
+        "domain": "examplemail.test",
+        "source_category": "OFFICIAL",
+        "freshness_status": "CURRENT",
+        "clean_text": "ExampleMail is the fastest email marketing platform built for growing teams."
+      }
+    ],
+    "candidate_evidence": [
+      {
+        "source_id": "s1",
+        "stance": "SUPPORTING",
+        "quote": "ExampleMail is the fastest email marketing platform built for growing teams."
+      }
+    ]
+  },
+  {
+    "id": "eval_03",
+    "name": "Fabricated quote rejected by snapshot verification",
+    "claim_text": "ExampleMail offers unlimited SMS messages on the free plan.",
+    "category": "LIMITS",
+    "expected_verdict": "INSUFFICIENT",
+    "expected_source_type": "NONE",
+    "expected_sup_ind": 0,
+    "expected_con_ind": 0,
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://examplemail.test/pricing",
+        "domain": "examplemail.test",
+        "source_category": "OFFICIAL",
+        "freshness_status": "CURRENT",
+        "clean_text": "ExampleMail Free plan includes email newsletters and basic signup forms."
+      }
+    ],
+    "candidate_evidence": [
+      {
+        "source_id": "s1",
+        "stance": "SUPPORTING",
+        "quote": "ExampleMail Free plan includes unlimited SMS messages worldwide."
+      }
+    ]
+  },
+  {
+    "id": "eval_04",
+    "name": "Shared publisher ownership deduplicated into 1 independent source",
+    "claim_text": "ExampleMail supports automated workflows.",
+    "category": "AUTOMATION",
+    "expected_verdict": "SUPPORTED",
+    "expected_source_type": "THIRD_PARTY",
+    "expected_sup_ind": 1,
+    "expected_con_ind": 0,
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://www.capterra.com/p/examplemail/",
+        "domain": "capterra.com",
+        "source_category": "THIRD_PARTY",
+        "freshness_status": "CURRENT",
+        "clean_text": "Review: ExampleMail supports automated workflows for welcome sequences."
+      },
+      {
+        "id": "s2",
+        "url": "https://www.getapp.com/p/examplemail/",
+        "domain": "getapp.com",
+        "source_category": "THIRD_PARTY",
+        "freshness_status": "CURRENT",
+        "clean_text": "Listing: ExampleMail supports automated workflows for onboarding drips."
+      }
+    ],
+    "candidate_evidence": [
+      {
+        "source_id": "s1",
+        "stance": "SUPPORTING",
+        "quote": "ExampleMail supports automated workflows for welcome sequences."
+      },
+      {
+        "source_id": "s2",
+        "stance": "SUPPORTING",
+        "quote": "ExampleMail supports automated workflows for onboarding drips."
+      }
+    ]
+  },
+  {
+    "id": "eval_05",
+    "name": "Outdated counter-evidence distinguished from genuine contradiction",
+    "claim_text": "ExampleMail offers a free plan.",
+    "category": "PRICING",
+    "expected_verdict": "SUPPORTED",
+    "expected_source_type": "BOTH",
+    "expected_sup_ind": 1,
+    "expected_con_ind": 1,
+    "expects_freshness_note": true,
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://examplemail.test/pricing",
+        "domain": "examplemail.test",
+        "source_category": "OFFICIAL",
+        "freshness_status": "CURRENT",
+        "clean_text": "ExampleMail offers a free plan with up to 500 contacts."
+      },
+      {
+        "id": "s2",
+        "url": "https://oldblog.test/examplemail-2022",
+        "domain": "oldblog.test",
+        "source_category": "THIRD_PARTY",
+        "freshness_status": "STALE",
+        "clean_text": "As of 2022, ExampleMail does not offer a free plan."
+      }
+    ],
+    "candidate_evidence": [
+      {
+        "source_id": "s1",
+        "stance": "SUPPORTING",
+        "quote": "ExampleMail offers a free plan with up to 500 contacts."
+      },
+      {
+        "source_id": "s2",
+        "stance": "CONTRADICTING",
+        "quote": "As of 2022, ExampleMail does not offer a free plan."
+      }
+    ]
+  },
+  {
+    "id": "eval_06",
+    "name": "Genuine current conflict across independent credible sources",
+    "claim_text": "ExampleMail Starter plan costs $19/mo.",
+    "category": "PRICING",
+    "expected_verdict": "CONFLICTING",
+    "expected_source_type": "BOTH",
+    "expected_sup_ind": 1,
+    "expected_con_ind": 1,
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://examplemail.test/pricing",
+        "domain": "examplemail.test",
+        "source_category": "OFFICIAL",
+        "freshness_status": "CURRENT",
+        "clean_text": "Starter plan is priced at $19/mo billed monthly."
+      },
+      {
+        "id": "s2",
+        "url": "https://independentreview.test/examplemail-pricing",
+        "domain": "independentreview.test",
+        "source_category": "THIRD_PARTY",
+        "freshness_status": "CURRENT",
+        "clean_text": "Current checkout price observed for Starter plan is $24/mo billed monthly."
+      }
+    ],
+    "candidate_evidence": [
+      {
+        "source_id": "s1",
+        "stance": "SUPPORTING",
+        "quote": "Starter plan is priced at $19/mo billed monthly."
+      },
+      {
+        "source_id": "s2",
+        "stance": "CONTRADICTING",
+        "quote": "Current checkout price observed for Starter plan is $24/mo billed monthly."
+      }
+    ]
+  },
+  {
+    "id": "eval_07",
+    "name": "Directly contradicted claim with verified official evidence",
+    "claim_text": "ExampleMail offers a free plan.",
+    "category": "PRICING",
+    "expected_verdict": "CONTRADICTED",
+    "expected_source_type": "OFFICIAL",
+    "expected_sup_ind": 0,
+    "expected_con_ind": 1,
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://examplemail.test/pricing",
+        "domain": "examplemail.test",
+        "source_category": "OFFICIAL",
+        "freshness_status": "CURRENT",
+        "clean_text": "ExampleMail is a paid only platform with a 14-day trial and no free plan."
+      }
+    ],
+    "candidate_evidence": [
+      {
+        "source_id": "s1",
+        "stance": "CONTRADICTING",
+        "quote": "ExampleMail is a paid only platform with a 14-day trial and no free plan."
+      }
+    ]
+  },
+  {
+    "id": "eval_08",
+    "name": "Near-duplicate copied press release deduplicated to 1 independent source",
+    "claim_text": "ExampleMail integrates with Shopify.",
+    "category": "INTEGRATIONS",
+    "expected_verdict": "SUPPORTED",
+    "expected_source_type": "THIRD_PARTY",
+    "expected_sup_ind": 1,
+    "expected_con_ind": 0,
+    "sources": [
+      {
+        "id": "s1",
+        "url": "https://newsone.test/examplemail-shopify",
+        "domain": "newsone.test",
+        "source_category": "THIRD_PARTY",
+        "freshness_status": "CURRENT",
+        "clean_text": "Today ExampleMail announced it now integrates with Shopify for real time order syncing and automated abandoned cart email sequences across storefronts."
+      },
+      {
+        "id": "s2",
+        "url": "https://newstwo.test/reprint-examplemail",
+        "domain": "newstwo.test",
+        "source_category": "THIRD_PARTY",
+        "freshness_status": "CURRENT",
+        "clean_text": "Today ExampleMail announced it now integrates with Shopify for real time order syncing and automated abandoned cart email sequences across storefronts."
+      }
+    ],
+    "candidate_evidence": [
+      {
+        "source_id": "s1",
+        "stance": "SUPPORTING",
+        "quote": "ExampleMail announced it now integrates with Shopify"
+      },
+      {
+        "source_id": "s2",
+        "stance": "SUPPORTING",
+        "quote": "ExampleMail announced it now integrates with Shopify"
+      }
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment
+.env
+
+# Data / Snapshots (local runtime)
+backend/data/*
+!backend/data/.gitkeep
+backend/snapshots/*
+!backend/snapshots/.gitkeep
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
