@@ -59,7 +59,8 @@ def get_snapshot_content(source_id: str, db: Session = Depends(get_db)):
     src = db.query(SourceSnapshot).filter(SourceSnapshot.id == source_id).first()
     if not src:
         raise HTTPException(status_code=404, detail="Source snapshot not found.")
-    text = read_snapshot_text(src.snapshot_text_path)
+    # Prefer durable database-stored snapshot text; fallback to disk file for older local runs
+    text = src.snapshot_text if src.snapshot_text else read_snapshot_text(src.snapshot_text_path)
     return {
         "id": src.id,
         "url": src.url,

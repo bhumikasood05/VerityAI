@@ -6,6 +6,10 @@ from app.database import init_db
 from app.routers import competitors, runs, claims, sources, evaluation
 
 
+settings.ensure_dirs()
+init_db()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     settings.ensure_dirs()

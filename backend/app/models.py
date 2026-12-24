@@ -81,6 +81,9 @@ class SourceSnapshot(Base):
     content_hash = Column(String(64), nullable=False, index=True)
     snapshot_html_path = Column(String(512), nullable=True)
     snapshot_text_path = Column(String(512), nullable=True)
+    # Durable DB-backed snapshot storage (ensures cross-instance access on Vercel serverless)
+    snapshot_html = Column(Text, nullable=True)
+    snapshot_text = Column(Text, nullable=True)
     text_length = Column(Integer, default=0)
 
     # Dependency / deduplication tracking
