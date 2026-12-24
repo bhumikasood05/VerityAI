@@ -1,0 +1,48 @@
+<svg width="1280" height="280" viewBox="0 0 1280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="280" rx="24" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+  <text x="48" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#78716C" letter-spacing="1.6">DETERMINISTIC 8-CASE REGRESSION SUITE (MEASURED)</text>
+  <text x="48" y="74" font-family="Georgia, serif" font-size="25" fill="#1C1917">VerityAI vs. Basic Unverified Workflow</text>
+  <circle cx="965" cy="64" r="5" fill="#D6D3D1"/>
+  <text x="978" y="68" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#78716C">Basic Baseline</text>
+  <circle cx="1095" cy="64" r="5" fill="#10B981"/>
+  <text x="1108" y="68" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#065F46">VerityAI Engine</text>
+
+  <!-- Bar 1 -->
+  <g transform="translate(48, 108)">
+    <text x="0" y="16" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1C1917">Verdict Accuracy</text>
+    <text x="556" y="16" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="12" fill="#78716C">62.5% → <tspan font-weight="700" fill="#065F46">100%</tspan></text>
+    <rect x="0" y="28" width="556" height="10" rx="5" fill="#E7E5E4"/>
+    <rect x="0" y="28" width="347" height="10" rx="5" fill="#A8A29E"/>
+    <rect x="0" y="44" width="556" height="12" rx="6" fill="#D1FAE5"/>
+    <rect x="0" y="44" width="556" height="12" rx="6" fill="#10B981"/>
+  </g>
+
+  <!-- Bar 2 -->
+  <g transform="translate(676, 108)">
+    <text x="0" y="16" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1C1917">Quote Verification Accuracy (12 Quotes)</text>
+    <text x="556" y="16" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="12" fill="#78716C">91.7% → <tspan font-weight="700" fill="#065F46">100%</tspan></text>
+    <rect x="0" y="28" width="556" height="10" rx="5" fill="#E7E5E4"/>
+    <rect x="0" y="28" width="510" height="10" rx="5" fill="#A8A29E"/>
+    <rect x="0" y="44" width="556" height="12" rx="6" fill="#D1FAE5"/>
+    <rect x="0" y="44" width="556" height="12" rx="6" fill="#10B981"/>
+  </g>
+
+  <!-- Bar 3 -->
+  <g transform="translate(48, 190)">
+    <text x="0" y="16" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1C1917">Source Independence Accuracy</text>
+    <text x="556" y="16" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="12" fill="#78716C">62.5% → <tspan font-weight="700" fill="#065F46">100%</tspan></text>
+    <rect x="0" y="28" width="556" height="10" rx="5" fill="#E7E5E4"/>
+    <rect x="0" y="28" width="347" height="10" rx="5" fill="#A8A29E"/>
+    <rect x="0" y="44" width="556" height="12" rx="6" fill="#D1FAE5"/>
+    <rect x="0" y="44" width="556" height="12" rx="6" fill="#10B981"/>
+  </g>
+
+  <!-- Bar 4 -->
+  <g transform="translate(676, 190)">
+    <text x="0" y="16" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#1C1917">Freshness Disambiguation</text>
+    <text x="556" y="16" text-anchor="end" font-family="'SFMono-Regular', monospace" font-size="12" fill="#78716C">0% → <tspan font-weight="700" fill="#065F46">100%</tspan></text>
+    <rect x="0" y="28" width="556" height="10" rx="5" fill="#E7E5E4"/>
+    <rect x="0" y="44" width="556" height="12" rx="6" fill="#D1FAE5"/>
+    <rect x="0" y="44" width="556" height="12" rx="6" fill="#10B981"/>
+  </g>
+</svg>
