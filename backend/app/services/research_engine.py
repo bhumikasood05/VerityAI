@@ -5,7 +5,7 @@ from urllib.parse import urljoin, urlparse
 import httpx
 from bs4 import BeautifulSoup
 from app.config import settings
-from app.services.url_validator import check_robots_allowed, extract_domain
+from app.services.url_validator import check_robots_allowed, extract_domain, validate_url_for_fetch
 
 COMMON_OFFICIAL_PATHS = [
     "",
@@ -124,23 +124,69 @@ async def discover_official_links(base_url: str, html: str, official_domain: str
     return found
 
 
-async def fetch_page_respectfully(url: str, client: httpx.AsyncClient) -> dict[str, Any]:
+async def fetch_page_respectfully(url: str, client: httpx.AsyncClient, max_redirects: int = 5) -> dict[str, Any]:
     """
-    Fetch a single web page while respecting robots.txt and access restrictions.
+    Fetch a single web page while respecting robots.txt, SSRF protections, and access restrictions.
+    Re-validates scheme, hostname, and DNS-resolved IPs on the initial request and EVERY redirect hop.
     Never bypasses authentication, paywalls, CAPTCHAs, or 403/429 blocks.
     """
-    allowed = await check_robots_allowed(url, client)
-    if not allowed:
-        return {
-            "url": url,
-            "http_status": None,
-            "fetch_status": "BLOCKED",
-            "html": "",
-            "error": "Disallowed by robots.txt policy.",
-        }
-
+    current_url = url
     try:
-        resp = await client.get(url, timeout=settings.REQUEST_TIMEOUT_SECONDS, follow_redirects=True)
+        resp = None
+        for _hop in range(max_redirects + 1):
+            safe, norm_url, err = validate_url_for_fetch(current_url)
+            if not safe or not norm_url:
+                return {
+                    "url": current_url,
+                    "http_status": None,
+                    "fetch_status": "BLOCKED",
+                    "html": "",
+                    "error": err or "Blocked unsafe URL.",
+                }
+            current_url = norm_url
+
+            allowed = await check_robots_allowed(current_url, client)
+            if not allowed:
+                return {
+                    "url": current_url,
+                    "http_status": None,
+                    "fetch_status": "BLOCKED",
+                    "html": "",
+                    "error": "Disallowed by robots.txt policy.",
+                }
+
+            resp = await client.get(
+                current_url,
+                timeout=settings.REQUEST_TIMEOUT_SECONDS,
+                follow_redirects=False,
+            )
+
+            if resp.status_code in (301, 302, 303, 307, 308):
+                location = resp.headers.get("location")
+                if not location:
+                    break
+                current_url = urljoin(current_url, location)
+                continue
+            break
+
+        if resp is None:
+            return {
+                "url": current_url,
+                "http_status": None,
+                "fetch_status": "FAILED",
+                "html": "",
+                "error": "No HTTP response received.",
+            }
+
+        if resp.status_code in (301, 302, 303, 307, 308):
+            return {
+                "url": current_url,
+                "http_status": resp.status_code,
+                "fetch_status": "FAILED",
+                "html": "",
+                "error": f"Exceeded maximum redirect limit ({max_redirects}).",
+            }
+
         status = resp.status_code
 
         if status in (401, 403, 429):

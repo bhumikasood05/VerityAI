@@ -2,12 +2,16 @@
 
 > **Don't just trust AI. Verify the evidence.**
 
+**Live Production App:** https://verityai-three.vercel.app  
+**GitHub Repository:** https://github.com/bhumikasood05/VerityAI
+
 VerityAI is an open-source, end-to-end AI competitor intelligence platform focused on **Email Marketing Software** (with Mailchimp, Brevo, and MailerLite as initial example competitors — freely customizable with zero hardcoded pricing or feature data).
 
 Unlike ordinary AI research assistants that generate summaries and attach links, VerityAI:
 - Validates and requires **user confirmation of official competitor websites** before research begins.
+- Enforces **SSRF protection** (`ipaddress` validation blocking private, loopback, link-local including `169.254.169.254`, reserved, multicast, and unspecified IPv4/IPv6 addresses, DNS resolution checks, and redirect hop re-validation).
 - Collects live web pages respectfully (honoring `robots.txt`, rate limits, and refusing to bypass auth, paywalls, or CAPTCHAs).
-- Archives immutable **HTML and text snapshots** on disk with **SHA-256 content hashes** and SQLite references.
+- Archives immutable **HTML and text snapshots** directly in **PostgreSQL** (with local disk copies in development) alongside **SHA-256 content hashes**.
 - Extracts **atomic, single-fact claims** with structured context (plan tier, country, currency, billing cycle, contact/sending tier).
 - Verifies that **every quoted passage actually exists** inside the saved snapshot (`EXACT` or `NORMALIZED` match with character offset).
 - Evaluates claims across **four separate verification fields**:
@@ -18,15 +22,27 @@ Unlike ordinary AI research assistants that generate summaries and attach links,
 - Detects duplicated/dependent sources via content hash, canonical URL, 5-gram shingle Jaccard similarity, and shared publisher ownership groups.
 - Guards marketing superlatives (e.g., *"the fastest"*) so official self-published pages alone cannot establish objective superiority.
 - Distinguishes **outdated source discrepancies** from genuine current contradictions using publication/update dates.
-- Ships with an interactive **Evaluation Harness** benchmarking verdict accuracy, quote verification, source deduplication, and freshness disambiguation.
+- Ships with an **8-case deterministic invariant regression suite** comparing VerityAI against a naive unverified baseline.
+
+## Production Status & Honest Capabilities
+
+- **Live Mode:** The production deployment runs with **`llm_enabled: false`** (deterministic rule-based claim extraction & verification fallback) and **`search_api: duckduckgo_html`** (no paid API keys required). You can optionally configure `TAVILY_API_KEY`, `SERPER_API_KEY`, and `OPENAI_API_KEY` in environment variables.
+- **Demo Data vs. Live Research:** The one-click **Launch 3-Min Judge Demo** seeds clearly labeled **synthetic fixtures** (`ApexMail`, `PulseSend`, `RelayBox`) executed through the real snapshotting, deduplication, quote-verification, and verdict pipeline. It displays an explicit **Demonstration Data** banner and is never presented as live competitor pricing.
+- **Evaluation Limitations:** The built-in 8-case suite is a **deterministic invariant regression suite** verifying quote rejection, ownership deduplication, superlative guards, and stale-vs-contradiction handling. It is **not** a large-scale independent real-world benchmark.
 
 ## Architecture
 
-- **Backend:** Python 3.11, FastAPI, SQLAlchemy, SQLite, HTTPX, BeautifulSoup4 (`lxml`), Pytest
-- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons
-- **Optional Integrations (`.env`):** `TAVILY_API_KEY`, `SERPER_API_KEY`, `OPENAI_API_KEY` (works cleanly out of the box with DuckDuckGo HTML search and deterministic NLP verification fallback)
+```text
+Browser → https://verityai-three.vercel.app
+   ├── /*       → Static React + TypeScript + Vite SPA (frontend/dist)
+   └── /api/*   → Python Serverless Function (api/index.py → backend/app/main.py)
+                      └── Neon PostgreSQL (runs, claims, evidence, evals, durable snapshots)
+```
 
-## Quick Start
+- **Backend:** Python 3.11, FastAPI, SQLAlchemy (`NullPool` on Vercel serverless; SQLite locally), PostgreSQL (`psycopg2-binary`), HTTPX, BeautifulSoup4 (`lxml`), Pytest
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons
+
+## Quick Start (Local Development)
 
 ### 1. Backend
 ```powershell
@@ -42,49 +58,10 @@ npm.cmd run dev
 ```
 Open `http://localhost:5173`.
 
-### 3. Tests & Evaluation
+### 3. Tests
 ```powershell
 cd backend
 .\.venv\Scripts\python.exe -m pytest -v
-```
-Or run the evaluation benchmark directly from the **Evaluation Harness** tab in the UI (or `POST /api/evaluation/run`).
-
-## Project Structure
-
-```
-VerityAI/
-├── backend/
-│   ├── app/
-│   │   ├── main.py                  # FastAPI entrypoint
-│   │   ├── config.py                # Pydantic settings
-│   │   ├── database.py              # SQLite + SQLAlchemy engine
-│   │   ├── models.py                # ORM models
-│   │   ├── schemas.py               # Pydantic request/response schemas
-│   │   ├── services/
-│   │   │   ├── url_validator.py     # URL validation, suggestions & robots.txt check
-│   │   │   ├── research_engine.py   # Web search + respectful page fetcher
-│   │   │   ├── snapshot_store.py    # Immutable HTML/text snapshots + SHA-256 + date extraction
-│   │   │   ├── source_dedup.py      # Dependency & publisher ownership clustering
-│   │   │   ├── claim_extractor.py   # Atomic claim extraction (LLM optional + deterministic)
-│   │   │   ├── evidence_matcher.py  # Passage retrieval & strict quote verification
-│   │   │   ├── verification_engine.py # 4-field VerityAI verdict & freshness logic
-│   │   │   └── pipeline.py          # End-to-end research orchestrator
-│   │   ├── evaluation/
-│   │   │   ├── benchmark_dataset.json
-│   │   │   └── evaluator.py
-│   │   └── routers/                 # competitors, runs, claims, sources, evaluation
-│   ├── tests/
-│   ├── snapshots/
-│   ├── data/
-│   ├── requirements.txt
-│   └── .env.example
-└── frontend/
-    └── src/
-        ├── App.tsx
-        ├── api.ts
-        ├── types.ts
-        ├── components/
-        └── pages/
 ```
 
 ## License

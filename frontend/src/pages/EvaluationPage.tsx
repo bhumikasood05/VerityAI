@@ -78,7 +78,7 @@ export function EvaluationPage() {
         <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-14 text-center">
           <p className="font-serif text-2xl text-stone-800">Ready to benchmark VerityAI</p>
           <p className="mt-1 text-sm text-stone-500">
-            Click <strong>Run Head-to-Head Benchmark</strong> above to evaluate all 8 labeled test cases.
+            Click <strong>Run Regression Suite</strong> above to evaluate all 8 labeled test cases.
           </p>
         </div>
       )}

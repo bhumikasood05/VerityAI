@@ -19,9 +19,11 @@
 
 ## 3. What Did You Build On?
 Select **Other** (independently built) and note the actual stack:
-- **Backend:** Python 3.11, FastAPI, SQLAlchemy, SQLite, HTTPX, BeautifulSoup4 (`lxml`), Pytest
+- **Backend:** Python 3.11, FastAPI, SQLAlchemy, PostgreSQL (Neon in production; SQLite for local dev), HTTPX, BeautifulSoup4 (`lxml`), Pytest
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons
-- **Research & Verification:** Live respectful crawling (`robots.txt` aware), optional Tavily/Serper search API & OpenAI LLM extraction with deterministic NLP/rule-based fallback for reproducibility.
+- **Deployment:** Unified Vercel project (`frontend/dist` static SPA + `api/index.py` FastAPI serverless function + Neon PostgreSQL)
+- **Research & Verification Mode:** Production currently runs with **`llm_enabled: false`** (deterministic claim extraction & verification fallback) and **`search_api: duckduckgo_html`** (no paid API keys required). Optional `TAVILY_API_KEY`, `SERPER_API_KEY`, and `OPENAI_API_KEY` can be enabled via environment variables.
+- **Demo Data vs. Live Research:** The one-click **Launch 3-Min Judge Demo** uses clearly labeled synthetic fixtures (`ApexMail`, `PulseSend`, `RelayBox`) executed through the real snapshotting, deduplication, quote-verification, and verdict pipeline — it is never presented as live competitor pricing.
 - *No official IRYS technology or integration is claimed.*
 
 ---
@@ -59,7 +61,9 @@ https://github.com/bhumikasood05/VerityAI
 ---
 
 ## 6. Live Deployment
-`<LIVE_URL>` *(deploy `backend/` with `backend/Dockerfile` to Render/Railway and `frontend/` to Vercel with `VITE_API_BASE` or proxy configured).*
+https://verityai-three.vercel.app
+
+*(Single-domain unified Vercel deployment serving the React + Vite frontend and FastAPI Python serverless backend via `/api/*`, backed by Neon PostgreSQL with durable DB-stored snapshots.)*
 
 ---
 
